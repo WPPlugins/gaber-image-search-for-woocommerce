@@ -1,0 +1,320 @@
+/* Image Search: frontend. Kept minimal so the theme's product cards and colors apply. */
+
+.imgsearch {
+	margin: 0 0 2em;
+}
+
+.imgsearch-dropzone {
+	position: relative;
+	border: 2px dashed currentColor;
+	border-radius: 8px;
+	opacity: 0.85;
+	transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.imgsearch-dropzone:hover,
+.imgsearch-dropzone.imgsearch-dragover,
+.imgsearch-dropzone:focus-within {
+	opacity: 1;
+	background-color: rgba(127, 127, 127, 0.08);
+}
+
+/* Visually hidden but focusable file input; the label is the visible control. */
+.imgsearch-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.imgsearch-input:focus-visible + .imgsearch-label {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imgsearch-label {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	min-height: 96px;
+	padding: 1em 1.25em;
+	margin: 0;
+	cursor: pointer;
+}
+
+.imgsearch-label-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.imgsearch-label-text span {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.imgsearch-preview {
+	flex: 0 0 auto;
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.imgsearch-preview[hidden] {
+	display: none;
+}
+
+.imgsearch-progress progress {
+	width: 100%;
+	margin-top: 0.75em;
+}
+
+.imgsearch-status {
+	min-height: 1.5em;
+	margin: 0.75em 0;
+}
+
+.imgsearch-status-error {
+	color: #b32d2e;
+}
+
+.imgsearch-busy .imgsearch-results {
+	opacity: 0.5;
+	transition: opacity 0.15s ease;
+}
+
+.imgsearch-results li.product {
+	position: relative;
+}
+
+/* Debug score badge (admins only, when "Debug scores" is enabled). */
+.imgsearch-score {
+	position: absolute;
+	top: 6px;
+	left: 6px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	max-width: calc(100% - 12px);
+	padding: 3px 6px 3px 3px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.8);
+	color: #fff;
+	font: 600 12px/1.3 monospace;
+}
+
+.imgsearch-score img {
+	width: 36px !important;
+	height: 36px !important;
+	margin: 0 !important;
+	object-fit: cover;
+	border-radius: 3px;
+}
+
+/* Debug "Detected in your photo" panel (admins only). */
+.imgsearch-detected {
+	margin: 0 0 1.5em;
+	padding: 0.75em 1em;
+	border: 1px dashed currentColor;
+	border-radius: 6px;
+	font-size: 0.9em;
+}
+
+.imgsearch-detected[hidden] {
+	display: none;
+}
+
+.imgsearch-detected-title {
+	margin: 0 0 0.25em;
+	font-weight: 600;
+}
+
+.imgsearch-detected-note {
+	margin: 0 0 0.5em;
+	opacity: 0.75;
+}
+
+.imgsearch-detected dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25em 1em;
+	margin: 0;
+}
+
+.imgsearch-detected dt {
+	font-weight: 600;
+}
+
+.imgsearch-detected dd {
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+	.imgsearch-detected dl {
+		grid-template-columns: 1fr;
+	}
+
+	.imgsearch-detected dd {
+		margin-bottom: 0.5em;
+	}
+}
+
+@media (max-width: 480px) {
+	.imgsearch-label {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+/* Crop box: narrow the search to one item in the photo. */
+.imgsearch-crop {
+	margin-top: 1em;
+	text-align: center;
+}
+
+.imgsearch-crop[hidden] {
+	display: none;
+}
+
+.imgsearch-crop-hint {
+	margin: 0 0 0.5em;
+	font-size: 0.9em;
+	opacity: 0.85;
+}
+
+.imgsearch-crop-stage {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	vertical-align: top;
+	line-height: 0;
+	cursor: crosshair;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.imgsearch-crop-image {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 60vh;
+	margin: 0;
+	pointer-events: none;
+}
+
+.imgsearch-crop-box {
+	position: absolute;
+	box-sizing: border-box;
+	border: 2px solid #fff;
+	outline: 1px solid rgba(0, 0, 0, 0.6);
+	box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+	cursor: move;
+}
+
+.imgsearch-crop-full .imgsearch-crop-box {
+	box-shadow: none;
+}
+
+.imgsearch-crop-box:focus-visible {
+	outline: 3px solid #2271b1;
+	outline-offset: 0;
+}
+
+.imgsearch-crop-handle {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	box-sizing: border-box;
+	background: #fff;
+	border: 2px solid rgba(0, 0, 0, 0.6);
+	border-radius: 50%;
+}
+
+.imgsearch-crop-handle-nw {
+	top: -9px;
+	left: -9px;
+	cursor: nwse-resize;
+}
+
+.imgsearch-crop-handle-ne {
+	top: -9px;
+	right: -9px;
+	cursor: nesw-resize;
+}
+
+.imgsearch-crop-handle-sw {
+	bottom: -9px;
+	left: -9px;
+	cursor: nesw-resize;
+}
+
+.imgsearch-crop-handle-se {
+	right: -9px;
+	bottom: -9px;
+	cursor: nwse-resize;
+}
+
+.imgsearch-crop-full .imgsearch-crop-handle-nw,
+.imgsearch-crop-full .imgsearch-crop-handle-ne {
+	top: 2px;
+}
+
+.imgsearch-crop-full .imgsearch-crop-handle-sw,
+.imgsearch-crop-full .imgsearch-crop-handle-se {
+	bottom: 2px;
+}
+
+.imgsearch-crop-full .imgsearch-crop-handle-nw,
+.imgsearch-crop-full .imgsearch-crop-handle-sw {
+	left: 2px;
+}
+
+.imgsearch-crop-full .imgsearch-crop-handle-ne,
+.imgsearch-crop-full .imgsearch-crop-handle-se {
+	right: 2px;
+}
+
+.imgsearch-crop-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em;
+	margin-top: 0.75em;
+}
+
+@media (pointer: coarse) {
+	.imgsearch-crop-handle {
+		width: 28px;
+		height: 28px;
+	}
+
+	.imgsearch-crop-handle-nw,
+	.imgsearch-crop-handle-ne {
+		top: -14px;
+	}
+
+	.imgsearch-crop-handle-sw,
+	.imgsearch-crop-handle-se {
+		bottom: -14px;
+	}
+
+	.imgsearch-crop-handle-nw,
+	.imgsearch-crop-handle-sw {
+		left: -14px;
+	}
+
+	.imgsearch-crop-handle-ne,
+	.imgsearch-crop-handle-se {
+		right: -14px;
+	}
+}

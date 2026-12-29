@@ -1,0 +1,53 @@
+/* Image Search: admin page. */
+
+.imgsearch-admin .notice.inline {
+	margin: 15px 0;
+}
+
+.imgsearch-admin .imgsearch-status {
+	max-width: 600px;
+}
+
+.imgsearch-admin .imgsearch-status th {
+	width: 45%;
+}
+
+.imgsearch-admin .imgsearch-actions .button {
+	margin-right: 6px;
+}
+
+.imgsearch-admin .imgsearch-danger {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.imgsearch-admin .imgsearch-danger:hover,
+.imgsearch-admin .imgsearch-danger:focus {
+	color: #8a2424;
+	border-color: #8a2424;
+}
+
+.imgsearch-admin .imgsearch-progress {
+	max-width: 600px;
+}
+
+.imgsearch-admin .imgsearch-progress progress {
+	width: 100%;
+	height: 18px;
+}
+
+.imgsearch-admin .imgsearch-log {
+	max-width: 900px;
+	max-height: 240px;
+	overflow: auto;
+	padding: 8px 12px;
+	margin: 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+
+.imgsearch-admin .imgsearch-log li {
+	margin: 0 0 4px;
+}
